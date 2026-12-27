@@ -1,0 +1,15 @@
+classDiagram
+    direction LR
+    class Client {
+        +read_mode()
+    }
+    class AppSettings {
+        <<Singleton>>
+        -AppSettings _instance$
+        -bool _initialized
+        +str mode
+        +__new__(cls) AppSettings
+        +__init__()
+    }
+    Client --> AppSettings : requests shared instance
+    AppSettings --> AppSettings : stores one reference

@@ -43,7 +43,7 @@ with tempfile.TemporaryDirectory(prefix="pattern-paper-") as temporary:
 \usepackage[left=17mm,right=17mm,top=18mm,bottom=18mm,headheight=14pt]{geometry}
 \definecolor{ink}{HTML}{163C4A}
 \definecolor{accent}{HTML}{007B73}
-\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={Luyen code giay: 30 bai Design Patterns},pdfauthor={ChuTungDuongg}]{hyperref}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={Luyen code giay: EXERCISE_COUNT bai Design Patterns},pdfauthor={ChuTungDuongg}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\color{accent}DESIGN PATTERNS / PYTHON}
 \fancyhead[R]{\sffamily Luyện điền chỗ trống}
@@ -54,7 +54,7 @@ with tempfile.TemporaryDirectory(prefix="pattern-paper-") as temporary:
 \color{ink}\raggedright
 \begin{document}
 {\sffamily\Huge\bfseries Luyện Design Patterns\par}
-\bigskip{\sffamily\LARGE 30 bài điền chỗ trống bằng Python\par}
+\bigskip{\sffamily\LARGE EXERCISE_COUNT bài điền chỗ trống bằng Python\par}
 \bigskip
 Mỗi pattern có ba tình huống. Các ô B1, B2, B3... tương ứng một biểu thức hoặc một dòng lệnh. Viết phần còn thiếu trên giấy, sau đó gõ lại để kiểm output. Đề này không chứa đáp án.
 \par\textbf{Họ và tên:}\ \hrulefill\quad\textbf{Ngày:}\ \hrulefill
@@ -69,6 +69,7 @@ Mỗi pattern có ba tình huống. Các ô B1, B2, B3... tương ứng một bi
 \textbf{Danh mục}\par
 """
     ]
+    document[0] = document[0].replace("EXERCISE_COUNT", str(len(catalog)))
     for group in sorted({item["group"] for item in catalog}):
         name = group.split("_", 1)[1].replace("_", " ").title()
         titles = "; ".join(item["title"] for item in catalog if item["group"] == group)

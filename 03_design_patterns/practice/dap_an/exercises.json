@@ -499,5 +499,57 @@
     },
     "expected": "True\nFalse\n",
     "hint": "Lưu trạng thái trước trong execute. Không dùng if self.before vì giá trị cũ có thể là 0 hoặc False."
+  },
+  {
+    "id": "11_singleton/01",
+    "group": "11_singleton",
+    "title": "Cấu hình ngôn ngữ dùng chung",
+    "goal": "Hoàn thiện Singleton đơn luồng để hai biến nhận cùng instance và giữ ngôn ngữ đã đổi.",
+    "template": "class AppConfig:\n    _instance = None\n\n    def __new__(cls):\n        if <<<B1>>>:\n            <<<B2>>>\n        <<<B3>>>\n\n    def __init__(self):\n        if <<<B4>>>:\n            return\n        self.language = \"vi\"\n        <<<B5>>>\n\nif __name__ == \"__main__\":\n    first = AppConfig()\n    first.language = \"en\"\n    second = AppConfig()\n    print(first is second)\n    print(<<<B6>>>)\n",
+    "answers": {
+      "B1": "cls._instance is None",
+      "B2": "cls._instance = super().__new__(cls)",
+      "B3": "return cls._instance",
+      "B4": "getattr(self, \"_initialized\", False)",
+      "B5": "self._initialized = True",
+      "B6": "second.language"
+    },
+    "expected": "True\nen\n",
+    "hint": "__new__ cấp hoặc trả lại instance. Cờ trong __init__ giữ ngôn ngữ đã đổi khi gọi lớp lần sau."
+  },
+  {
+    "id": "11_singleton/02",
+    "group": "11_singleton",
+    "title": "Nhật ký trong bộ nhớ dùng chung",
+    "goal": "Hoàn thiện Singleton đơn luồng để hai nơi ghi vào cùng danh sách mà không xóa dữ liệu cũ.",
+    "template": "class MemoryLogger:\n    _instance = None\n\n    def __new__(cls):\n        if <<<B1>>>:\n            <<<B2>>>\n        <<<B3>>>\n\n    def __init__(self):\n        if <<<B4>>>:\n            return\n        self.messages: list[str] = []\n        <<<B5>>>\n\n    def log(self, message: str) -> None:\n        <<<B6>>>\n\nif __name__ == \"__main__\":\n    first = MemoryLogger()\n    first.log(\"start\")\n    second = MemoryLogger()\n    second.log(\"done\")\n    print(first is second)\n    print(\", \".join(first.messages))\n",
+    "answers": {
+      "B1": "cls._instance is None",
+      "B2": "cls._instance = super().__new__(cls)",
+      "B3": "return cls._instance",
+      "B4": "getattr(self, \"_initialized\", False)",
+      "B5": "self._initialized = True",
+      "B6": "self.messages.append(message)"
+    },
+    "expected": "True\nstart, done\n",
+    "hint": "Danh sách messages chỉ tạo ở lần khởi tạo đầu. Hai biến cùng truy cập dữ liệu của một instance."
+  },
+  {
+    "id": "11_singleton/03",
+    "group": "11_singleton",
+    "title": "Bộ nhớ đệm kết quả dùng chung",
+    "goal": "Hoàn thiện Singleton đơn luồng và hàm đọc ghi để nơi thứ hai đọc được kết quả đã lưu.",
+    "template": "class ResultCache:\n    _instance = None\n\n    def __new__(cls):\n        if <<<B1>>>:\n            <<<B2>>>\n        <<<B3>>>\n\n    def __init__(self):\n        if <<<B4>>>:\n            return\n        self.values: dict[str, str] = {}\n        <<<B5>>>\n\n    def put(self, key: str, value: str) -> None:\n        <<<B6>>>\n\n    def get(self, key: str) -> str:\n        <<<B7>>>\n\nif __name__ == \"__main__\":\n    first = ResultCache()\n    first.put(\"lesson\", \"ready\")\n    second = ResultCache()\n    print(first is second)\n    print(second.get(\"lesson\"))\n    print(second.get(\"unknown\"))\n",
+    "answers": {
+      "B1": "cls._instance is None",
+      "B2": "cls._instance = super().__new__(cls)",
+      "B3": "return cls._instance",
+      "B4": "getattr(self, \"_initialized\", False)",
+      "B5": "self._initialized = True",
+      "B6": "self.values[key] = value",
+      "B7": "return self.values.get(key, \"missing\")"
+    },
+    "expected": "True\nready\nmissing\n",
+    "hint": "Dữ liệu nằm trong instance dùng chung. get trả missing khi chưa có khóa. Ví dụ chưa xử lý nhiều luồng hay nhiều tiến trình."
   }
 ]

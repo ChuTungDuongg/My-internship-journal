@@ -1,6 +1,6 @@
 # Luyện Design Patterns cho bài thi code giấy
 
-Có **30 bài điền chỗ trống**, gồm **10 pattern × 3 tình huống**. Mỗi bài có hợp đồng, quan hệ giữa lớp, hàm còn thiếu và output mong đợi. Viết tay trước, sau đó mới gõ và chạy.
+Có **33 bài điền chỗ trống**, gồm **11 pattern × 3 tình huống**. Mỗi bài có hợp đồng, quan hệ giữa lớp, hàm còn thiếu và output mong đợi. Viết tay trước, sau đó mới gõ và chạy.
 
 ## Bắt đầu
 
@@ -9,7 +9,7 @@ Có **30 bài điền chỗ trống**, gồm **10 pattern × 3 tình huống**. 
 3. Hoàn thiện bài rồi chạy bằng Run Python File hoặc F5.
 4. Đối chiếu output trong đề. Xem [GOI_Y.md](GOI_Y.md) khi cần và mở dap_an sau cùng.
 
-[PDF đáp án ở root repo](../../DAP_AN.pdf) chứa đáp án từng ô và output của cả 30 bài. Mã hoàn chỉnh vẫn nằm riêng trong dap_an.
+[PDF đáp án ở root repo](../../DAP_AN.pdf) chứa đáp án từng ô và output của cả 33 bài. Mã hoàn chỉnh vẫn nằm riêng trong dap_an.
 
 File chưa điền có thể báo lỗi hoặc chưa chạy được. Đó là phần còn thiếu của đề.
 
@@ -25,6 +25,9 @@ File chưa điền có thể báo lỗi hoặc chưa chạy được. Đó là p
 | Observer | Tin tức | Thời tiết | Giá sản phẩm |
 | State | Tài liệu | Cửa | Tác vụ |
 | Command | Văn bản | Bộ đếm | Đèn giả lập |
+| Singleton | Cấu hình ngôn ngữ | Nhật ký trong bộ nhớ | Bộ nhớ đệm kết quả |
+
+Singleton thuộc nhóm khởi tạo. Ba bài mới dùng ví dụ đơn luồng và kiểm tra cùng instance bằng `is`. Xem [ghi chú và UML](../11_singleton.md) để phân biệt tạo đối tượng với khởi tạo trạng thái và đọc phần giới hạn nhiều luồng.
 
 ## Cách ôn sát thi giấy
 

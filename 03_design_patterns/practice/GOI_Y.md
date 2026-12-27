@@ -121,3 +121,15 @@ Lưu trạng thái trước trong execute. Không dùng if self.before vì giá 
 ## 10_command/03 · Bật đèn giả lập rồi undo
 
 Lưu trạng thái trước trong execute. Không dùng if self.before vì giá trị cũ có thể là 0 hoặc False.
+
+## 11_singleton/01 · Cấu hình ngôn ngữ dùng chung
+
+__new__ cấp hoặc trả lại instance. Cờ trong __init__ giữ ngôn ngữ đã đổi khi gọi lớp lần sau.
+
+## 11_singleton/02 · Nhật ký trong bộ nhớ dùng chung
+
+Danh sách messages chỉ tạo ở lần khởi tạo đầu. Hai biến cùng truy cập dữ liệu của một instance.
+
+## 11_singleton/03 · Bộ nhớ đệm kết quả dùng chung
+
+Dữ liệu nằm trong instance dùng chung. get trả missing khi chưa có khóa. Ví dụ chưa xử lý nhiều luồng hay nhiều tiến trình.

@@ -4,18 +4,18 @@ Mỗi chủ đề có bản Markdown để chỉnh sửa và PDF cùng tên đ�
 
 ## Mở nhanh bộ luyện code giấy
 
-- [Đề in: 30 bài điền chỗ trống](03_design_patterns/practice/de_in.pdf).
+- [Đề in: 33 bài điền chỗ trống](03_design_patterns/practice/de_in.pdf).
 - [PDF đáp án: đối chiếu từng ô B1, B2...](DAP_AN.pdf).
 - [Hướng dẫn luyện tập và IntelliSense](03_design_patterns/practice/README.md).
 
-Bộ practice có 10 pattern, mỗi pattern gồm ba tình huống. Viết tay trước rồi chạy để kiểm output; xem đáp án sau khi đã tự làm. Các ví dụ dùng thư viện chuẩn Python và không gọi dịch vụ bên ngoài.
+Bộ practice có 11 pattern, mỗi pattern gồm ba tình huống. Viết tay trước rồi chạy để kiểm output; xem đáp án sau khi đã tự làm. Các ví dụ dùng thư viện chuẩn Python và không gọi dịch vụ bên ngoài.
 
 ## Cây thư mục
 
 ```text
 .
 |-- README.md / README.pdf       Mục lục và hướng dẫn học
-|-- DAP_AN.pdf                   Đáp án 30 bài practice
+|-- DAP_AN.pdf                   Đáp án 33 bài practice
 |-- 01_clean_code/
 |-- 02_solid/
 |-- 03_design_patterns/
@@ -26,6 +26,7 @@ Bộ practice có 10 pattern, mỗi pattern gồm ba tình huống. Viết tay t
 |-- 05_api_documents/
 |-- 06_architecture_and_code_structure/
 |-- 07_architecture_document/
+|-- self-implement/              48 file: 11 pattern và 5 SOLID, mỗi chủ đề 3 phiên bản
 |-- build_pdfs.py
 `-- run_checks.py
 ```
@@ -34,7 +35,7 @@ Bộ practice có 10 pattern, mỗi pattern gồm ba tình huống. Viết tay t
 
 Mỗi lượt học: kể tình huống đời thực → vẽ ASCII → gọi tên class và hợp đồng → trace self qua từng method → viết lại code trên giấy → chạy và đối chiếu output → thử một thay đổi yêu cầu.
 
-Mười pattern giữ nguyên tên file. Mỗi bài có mã trước/sau trong `03_design_patterns/vi_du_python`, lời giải mở rộng trong `bai_tap_nang_cao`, Mermaid và ảnh UML. Các ví dụ thanh toán và LLM chỉ là mô phỏng, không dùng dịch vụ thật.
+Mười một pattern giữ nguyên tên file. Mỗi bài có mã trước/sau trong `03_design_patterns/vi_du_python`, lời giải mở rộng trong `bai_tap_nang_cao`, Mermaid và ảnh UML. Các ví dụ thanh toán và LLM chỉ là mô phỏng, không dùng dịch vụ thật.
 
 Chạy tất cả kiểm thử từ root repo:
 
@@ -45,6 +46,10 @@ python run_checks.py
 Bộ kiểm tra gồm unit test, hồi quy bài nâng cao, code block chạy được và đối chiếu output thực tế. Các file điền chỗ trống trong practice được bỏ qua để giữ nguyên bài làm. Test không thay thế việc tự giải thích UML và lựa chọn thiết kế.
 
 Mở [practice](03_design_patterns/practice/README.md) để luyện điền chỗ trống cho bài thi code giấy.
+
+## Tự triển khai từ UML
+
+Thư mục [self-implement](self-implement/) có ba phiên bản cho mỗi chủ đề để tự viết từ UML. Singleton nằm ở `16_singleton_v1.py`, `16_singleton_v2.py` và `16_singleton_v3.py`. Các file mới chỉ có ghi chú về nhóm, chức năng và cách dùng để người học tự triển khai.
 
 ## Bắt đầu
 
@@ -65,6 +70,7 @@ Mở [practice](03_design_patterns/practice/README.md) để luyện điền ch�
 - [Observer](03_design_patterns/08_observer.md) · [PDF](03_design_patterns/08_observer.pdf)
 - [State](03_design_patterns/09_state.md) · [PDF](03_design_patterns/09_state.pdf)
 - [Command](03_design_patterns/10_command.md) · [PDF](03_design_patterns/10_command.pdf)
+- [Singleton](03_design_patterns/11_singleton.md) · [PDF](03_design_patterns/11_singleton.pdf)
 - [Chuẩn hóa dữ liệu](04_database_design/01_normalization.md) · [PDF](04_database_design/01_normalization.pdf)
 - [Phi chuẩn hóa có kiểm soát](04_database_design/02_denormalization.md) · [PDF](04_database_design/02_denormalization.pdf)
 - [Bảng fact và dimension](04_database_design/03_fact_and_dimensions.md) · [PDF](04_database_design/03_fact_and_dimensions.pdf)

@@ -1,4 +1,4 @@
-# Đề luyện code giấy: 30 bài điền chỗ trống
+# Đề luyện code giấy: 33 bài điền chỗ trống
 
 Mỗi pattern có ba tình huống. Mỗi ô B1, B2... điền bằng một biểu thức hoặc một dòng lệnh. Viết tay trước, rồi gõ lại vào file Python để chạy.
 
@@ -1595,4 +1595,124 @@ Output mong đợi
 ```text
 True
 False
+```
+
+## 31. Singleton · Cấu hình ngôn ngữ dùng chung
+
+Hoàn thiện Singleton đơn luồng để hai biến nhận cùng instance và giữ ngôn ngữ đã đổi.
+
+File: 11_singleton/01.py
+
+```python
+class AppConfig:
+    _instance = None
+
+    def __new__(cls):
+        if __________:  # B1
+            __________  # B2
+        __________  # B3
+
+    def __init__(self):
+        if __________:  # B4
+            return
+        self.language = "vi"
+        __________  # B5
+
+if __name__ == "__main__":
+    first = AppConfig()
+    first.language = "en"
+    second = AppConfig()
+    print(first is second)
+    print(__________)  # B6
+```
+
+Output mong đợi
+
+```text
+True
+en
+```
+
+## 32. Singleton · Nhật ký trong bộ nhớ dùng chung
+
+Hoàn thiện Singleton đơn luồng để hai nơi ghi vào cùng danh sách mà không xóa dữ liệu cũ.
+
+File: 11_singleton/02.py
+
+```python
+class MemoryLogger:
+    _instance = None
+
+    def __new__(cls):
+        if __________:  # B1
+            __________  # B2
+        __________  # B3
+
+    def __init__(self):
+        if __________:  # B4
+            return
+        self.messages: list[str] = []
+        __________  # B5
+
+    def log(self, message: str) -> None:
+        __________  # B6
+
+if __name__ == "__main__":
+    first = MemoryLogger()
+    first.log("start")
+    second = MemoryLogger()
+    second.log("done")
+    print(first is second)
+    print(", ".join(first.messages))
+```
+
+Output mong đợi
+
+```text
+True
+start, done
+```
+
+## 33. Singleton · Bộ nhớ đệm kết quả dùng chung
+
+Hoàn thiện Singleton đơn luồng và hàm đọc ghi để nơi thứ hai đọc được kết quả đã lưu.
+
+File: 11_singleton/03.py
+
+```python
+class ResultCache:
+    _instance = None
+
+    def __new__(cls):
+        if __________:  # B1
+            __________  # B2
+        __________  # B3
+
+    def __init__(self):
+        if __________:  # B4
+            return
+        self.values: dict[str, str] = {}
+        __________  # B5
+
+    def put(self, key: str, value: str) -> None:
+        __________  # B6
+
+    def get(self, key: str) -> str:
+        __________  # B7
+
+if __name__ == "__main__":
+    first = ResultCache()
+    first.put("lesson", "ready")
+    second = ResultCache()
+    print(first is second)
+    print(second.get("lesson"))
+    print(second.get("unknown"))
+```
+
+Output mong đợi
+
+```text
+True
+ready
+missing
 ```

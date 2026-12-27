@@ -38,7 +38,7 @@ def build(pdflatex: str) -> None:
 \usepackage[left=19mm,right=19mm,top=20mm,bottom=20mm,headheight=14pt]{geometry}
 \definecolor{ink}{HTML}{163C4A}
 \definecolor{accent}{HTML}{007B73}
-\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={Dap an: 30 bai Design Patterns},pdfauthor={ChuTungDuongg}]{hyperref}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent,pdftitle={Dap an: EXERCISE_COUNT bai Design Patterns},pdfauthor={ChuTungDuongg}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\sffamily\color{accent}DESIGN PATTERNS / PYTHON}
 \fancyhead[R]{\sffamily Đáp án tham khảo}
@@ -49,7 +49,7 @@ def build(pdflatex: str) -> None:
 \color{ink}\raggedright
 \begin{document}
 {\sffamily\Huge\bfseries Đáp án Design Patterns\par}
-\bigskip{\sffamily\LARGE 30 bài điền chỗ trống bằng Python\par}
+\bigskip{\sffamily\LARGE EXERCISE_COUNT bài điền chỗ trống bằng Python\par}
 \bigskip
 Bản này dùng chung thứ tự bài, tên tình huống và mã ô B1, B2... với đề in. Mỗi trang nêu phần cần điền, output mong đợi và điểm cần hiểu. Một đoạn code khác vẫn có thể đúng nếu giữ hợp đồng, quan hệ của pattern và hành vi yêu cầu.
 \par\textbf{Cách đối chiếu}
@@ -64,6 +64,7 @@ Các lời giải chạy được nằm trong thư mục dap\_an của bộ prac
 \bigskip\par\textbf{Danh mục}\par
 """
         ]
+        document[0] = document[0].replace("EXERCISE_COUNT", str(len(catalog)))
         for group in sorted({item["group"] for item in catalog}):
             pattern = group.split("_", 1)[1].replace("_", " ").title()
             names = "; ".join(item["title"] for item in catalog if item["group"] == group)
