@@ -44,7 +44,7 @@ class SeaFactory(LogisticFactory):
 
 if __name__ == "__main__":
     factory = RoadFactory()
-    RoadFactory.plan_delivery()
+    factory.plan_delivery()
 
     factory = SeaFactory()
-    SeaFactory.plan_delivery()
+    factory.plan_delivery()

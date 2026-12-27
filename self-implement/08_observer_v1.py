@@ -30,7 +30,7 @@ class NewsAgency:
         self.observers.append(observer)
 
     def detach(self, observer: Observer) -> None:
-        self.observers.remove(Observer)
+        self.observers.remove(observer)
 
     def notify(self, news: str):
         for observer in self.observers:

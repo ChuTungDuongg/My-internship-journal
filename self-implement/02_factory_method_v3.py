@@ -46,5 +46,5 @@ if __name__ == "__main__":
     factory = WordFactory()
     factory.generate_document()
 
-    factory = PDFDocument()
+    factory = PDFFactory()
     factory.generate_document()
